@@ -542,5 +542,14 @@ a {
 .findway-og-strip { display: none; }
 
 .hero-banner--compact {
-  min-height: 400px;
+  min-height: 476px;
+}
+
+/* +1cm (~38px) vertical height across all hero views */
+.hero-banner,
+.hero-banner--compact {
+  padding-bottom: calc(64px + 38px);
+}
+.hero-corridor-bg {
+  height: 100%;
 }
