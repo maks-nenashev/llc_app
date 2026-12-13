@@ -12,7 +12,7 @@ class LlcApp < Sinatra::Base
   set :public_folder, File.join(__dir__, "public")
   set :views, File.join(__dir__, "views")
   set :static_cache_control, [:public, max_age: 31_536_000]
-  set :port, Integer(ENV.fetch("PORT", 3000))
+  set :port, Integer(ENV.fetch("PORT", 3001))
   set :bind, ENV.fetch("BIND", "0.0.0.0")
 
   enable :sessions
