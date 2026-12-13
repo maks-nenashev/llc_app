@@ -3,29 +3,91 @@
   <div class="hero-grid-overlay"></div>
   <div class="container hero-content">
     <div class="hero-kicker">03 / ASYNCHRONOUS GLOBAL DATABASES</div>
-    <h1 class="hero-title">Distributed Indexing, Vector Storage &amp; Event-Driven Synchronization</h1>
+    <h1 class="hero-title">Asynchronous Pipelines, Lifecycle Contracts &amp; Local pgvector</h1>
     <p class="hero-lead">
-      High-availability data topology combining ACID transactional storage, asynchronous background workers, geo-elastic Elasticsearch clusters, and edge-cached object delivery.
+      Decoupled control and inference planes with a finite-state media lifecycle, idempotent persistence guards, and co-located PostgreSQL/pgvector similarity search.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="grid-2">
+    <div class="section-header">
+      <span class="section-tag">// LIFECYCLE &amp; FAULT ISOLATION</span>
+      <h2 class="section-title">State Machine Authority &amp; Degraded Execution</h2>
+      <p class="section-desc">
+        Control plane owns state transitions and index hygiene; inference stages stay stateless so worker faults never block ingestion or metadata search.
+      </p>
+    </div>
+
+    <div class="grid-3">
       <div class="card">
         <div>
-          <div class="card-code">POLYGLOT PERSISTENCE</div>
-          <h3>PostgreSQL + pgvector + Elasticsearch</h3>
-          <p>Strict separation of transactional truth, high-dimensional vector similarity search, and geo-distributed full-text query indices with policy-filtered synchronization.</p>
+          <div class="card-code">ASYNC ADMISSION</div>
+          <h3>Decoupled Ingestion (W_api=4)</h3>
+          <p>
+            At C=50 concurrency, async admission cuts median upload latency from 20,998.6 ms to 272.2 ms (77.1x), lifts throughput from 2.2 to 174.0 req/s, and lowers read search P99 by 61.3x (to 405.3 ms).
+          </p>
+          <div class="tech-pills">
+            <span class="pill">HTTP 202 Queue</span>
+            <span class="pill">174.0 req/s @ C=50</span>
+            <span class="pill">Little's Law Bound</span>
+          </div>
         </div>
       </div>
+
       <div class="card">
         <div>
-          <div class="card-code">PERIMETER &amp; DELIVERY</div>
-          <h3>Network Isolation &amp; S3 Edge Caching</h3>
-          <p>Internal search and inference nodes operate behind strict host/container firewall rules while media variants are pre-processed and served with immutable cache headers.</p>
+          <div class="card-code">STATE MACHINE &amp; IDEMPOTENCY</div>
+          <h3>Finite States &amp; record_key Guard</h3>
+          <p>
+            Explicit states (PENDING_MODERATION, BLOCKED, MANUAL_REVIEW, APPROVED_FOR_EMBED, EMBED_DEGRADED, INDEXED) with UNIQUE record_key upserts and terminal-state guards prevent duplicates and stale rollbacks.
+          </p>
+          <div class="tech-pills">
+            <span class="pill">EMBED_DEGRADED</span>
+            <span class="pill">ON CONFLICT DO UPDATE</span>
+            <span class="pill">0 Duplicates in F1-F4</span>
+          </div>
         </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-code">LOCAL VECTOR INDEX</div>
+          <h3>PostgreSQL + pgvector (d=512)</h3>
+          <p>
+            At 1,000,000 vectors, HNSW (m=16, ef_c=64, ef_s=200) reaches 88.5% Recall@10 at 3.10 ms P50 (262.3 QPS, 2,604.2 MB), while IVFFlat (lists=1000, probes=10) runs at 8.54 ms P50 (116.3 QPS).
+          </p>
+          <div class="tech-pills">
+            <span class="pill">PostgreSQL 14.25</span>
+            <span class="pill">pgvector HNSW / IVFFlat</span>
+            <span class="pill">3.10 ms P50 @ 1M</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">// FAULT INJECTION &amp; SEARCH TOPOLOGY</span>
+      <h2 class="section-title">Resilience Under Stage-2 Outages &amp; Distributed Search</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="principle-box">
+        <h4>Read Insulation Under Stage-2 Faults</h4>
+        <p>
+          Across SIGKILL crashes, network stalls, HTTP 503 responses, and worker restarts with duplicate replays (N=500 jobs, M=1,000 searches), all 1,000 local search queries succeeded (P99 16.9-65.2 ms) with zero duplicate rows.
+        </p>
+      </div>
+      <div class="principle-box">
+        <h4>Platform Integration (FindWay &amp; Search)</h4>
+        <p>
+          Co-located PostgreSQL/pgvector pairs relational metadata, lifecycle states, and vector similarity with full-text/geo search indexing and S3 media storage across the FindWay platform.
+        </p>
       </div>
     </div>
   </div>

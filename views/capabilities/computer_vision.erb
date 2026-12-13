@@ -3,29 +3,94 @@
   <div class="hero-grid-overlay"></div>
   <div class="container hero-content">
     <div class="hero-kicker">01 / COMPUTER VISION &amp; BIOMETRICS</div>
-    <h1 class="hero-title">Multi-Modal Visual Recognition &amp; Biometric Vector Search</h1>
+    <h1 class="hero-title">Heterogeneous Visual Recognition &amp; Biometric Vector Search</h1>
     <p class="hero-lead">
-      Sovereign asynchronous computer vision pipeline combining detection, self-supervised structural embeddings, facial/animal biometrics, and safety classifiers.
+      Policy-routed multi-species and biometric pipeline combining YOLOv8 localization, DINOv2 (384-D) and ArcFace (512-D) embeddings, and MobileSAM + LoFTR neural graph matching for low-variance 3D subjects.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="grid-2">
+    <div class="section-header">
+      <span class="section-tag">// TAXONOMY ROUTING &amp; SPECIES PIPELINES</span>
+      <h2 class="section-title">Isolated Domains Instead of One Monolithic Model</h2>
+      <p class="section-desc">
+        Stage-1 taxonomy and safety gating isolate vector spaces and verification methods by anatomical structure and false-acceptance risk.
+      </p>
+    </div>
+
+    <div class="grid-3">
       <div class="card">
         <div>
-          <div class="card-code">STAGE A // DETECTION &amp; SAFETY</div>
-          <h3>YOLOv8 &amp; CNN Content Safety Gate</h3>
-          <p>Incoming media is normalized via libvips, screened by CNN safety classifiers, and segmented by YOLOv8 to isolate regions of interest before embedding extraction.</p>
+          <div class="card-code">COMPANION ANIMALS // 384-D</div>
+          <h3>YOLOv8s + DINOv2 (ViT-S/14)</h3>
+          <p>
+            Head crops from YOLOv8s (mAP@50 &gt; 99.4%) feed zero-shot DINOv2 into vector(384). At low FAR (&lt;0.8%), canines reach 8.88% FRR vs. 31.48% FRR for felines due to morphological plasticity.
+          </p>
+          <div class="tech-pills">
+            <span class="pill">YOLOv8s</span>
+            <span class="pill">DINOv2 ViT-S/14</span>
+            <span class="pill">vector(384)</span>
+            <span class="pill">Cosine Search</span>
+          </div>
         </div>
       </div>
+
       <div class="card">
         <div>
-          <div class="card-code">STAGE B // EMBEDDINGS &amp; VECTOR INDEX</div>
-          <h3>DINOv2, ArcFace &amp; pgvector Retrieval</h3>
-          <p>Domain-specific encoders extract dense vectors for human faces, companion animals, and physical items, indexed in PostgreSQL pgvector for sub-second similarity matching.</p>
+          <div class="card-code">EQUINE VERIFICATION // ZERO-FAR</div>
+          <h3>YOLOv8n + Hard SAM + LoFTR</h3>
+          <p>
+            For high-homogeneity 3D pose subjects, SIFT+RANSAC and global embeddings fail. Binary Hard SAM background zeroing (avoiding Soft SAM edge gradients) with LoFTR achieves 0.00% FAR at threshold &ge;20.
+          </p>
+          <div class="tech-pills">
+            <span class="pill">YOLOv8n</span>
+            <span class="pill">MobileSAM Hard</span>
+            <span class="pill">LoFTR / LightGlue</span>
+            <span class="pill">FAR 0.00% (Th&ge;20)</span>
+          </div>
         </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-code">SAFETY GATE &amp; FACIAL // 512-D</div>
+          <h3>EfficientNet-B0 &amp; ArcFace</h3>
+          <p>
+            Moderator-CNN (EfficientNet-B0) screens visual anomalies and safety policy prior to downstream feature extraction; ArcFace (buffalo_s) indexes biometric descriptors into vector(512).
+          </p>
+          <div class="tech-pills">
+            <span class="pill">EfficientNet-B0</span>
+            <span class="pill">ArcFace buffalo_s</span>
+            <span class="pill">vector(512)</span>
+            <span class="pill">Policy Gate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">// CPU LATENCY &amp; ABLATION NOTES</span>
+      <h2 class="section-title">Production Trade-Offs on CPU Nodes</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="principle-box">
+        <h4>Why Hard SAM Beats Soft SAM on LoFTR</h4>
+        <p>
+          Gaussian alpha blur (Soft SAM) creates artificial contrast contours that attract cross-attention and degrade FRR (83.64% vs. 81.82% on Hard SAM). Zeroing background pixels suppresses false matches down to 16 max inliers.
+        </p>
+      </div>
+      <div class="principle-box">
+        <h4>Stage-Level CPU Latency Profile</h4>
+        <p>
+          YOLOv8 detection runs in ~75-80 ms, DINOv2 embedding in ~120 ms, pgvector HNSW lookup in &lt;10 ms, while equine MobileSAM (~150 ms) and LoFTR (~200-300 ms per pair) run as a heavy verification path.
+        </p>
       </div>
     </div>
   </div>
