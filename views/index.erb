@@ -1,4 +1,5 @@
-<section class="hero-banner">
+<section class="hero-banner hero-banner--with-art">
+  <div class="hero-art-layer" style="background-image: url('<%= asset_path('img/hero-main-bg.webp') %>');"></div>
   <div class="hero-grid-overlay"></div>
   <div class="hero-watermark">NT</div>
   <div class="container hero-content">
@@ -85,6 +86,10 @@
     <div class="section-header">
       <span class="section-tag">// ENGINEERING MANIFESTO</span>
       <h2 class="section-title">No Black-Box Magic. Policy-First Execution.</h2>
+    </div>
+
+    <div class="scene-frame">
+      <img src="<%= asset_path('img/manifesto-architecture.webp') %>" alt="Policy Gate and Asynchronous Pipeline Architecture" onerror="this.style.display='none'">
     </div>
 
     <div class="grid-3">
