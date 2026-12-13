@@ -22,7 +22,7 @@ class LlcApp < Sinatra::Base
   use Rack::Protection
   use Rack::Protection::HttpOrigin
 
-  ASSET_VERSION = ENV.fetch("RELEASE_SHA", "2026.1").freeze
+  ASSET_VERSION = (ENV["APP_ENV"] == "production" ? ENV.fetch("RELEASE_SHA", "2026.1") : Time.now.to_i.to_s).freeze
   BASE_URL = ENV.fetch("APP_BASE_URL", "https://nenashev-tech.com").chomp("/").freeze
 
   PUBLIC_ROUTES = %w[
