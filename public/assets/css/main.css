@@ -540,3 +540,7 @@ a {
 }
 
 .findway-og-strip { display: none; }
+
+.hero-banner--compact {
+  min-height: 400px;
+}
