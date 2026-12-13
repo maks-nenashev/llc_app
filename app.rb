@@ -1,3 +1,4 @@
+require "dotenv/load"
 require "sinatra/base"
 require "erubi"
 require "rack/protection"
@@ -11,9 +12,12 @@ class LlcApp < Sinatra::Base
   set :public_folder, File.join(__dir__, "public")
   set :views, File.join(__dir__, "views")
   set :static_cache_control, [:public, max_age: 31_536_000]
+  set :port, Integer(ENV.fetch("PORT", 9292))
+  set :bind, ENV.fetch("BIND", "0.0.0.0")
 
   enable :sessions
-  set :session_secret, ENV.fetch("SESSION_SECRET") { SecureRandom.hex(64) }
+  raw_secret = ENV["SESSION_SECRET"].to_s
+  set :session_secret, raw_secret.bytesize >= 64 ? raw_secret : SecureRandom.hex(64)
 
   use Rack::Protection
   use Rack::Protection::HttpOrigin
@@ -125,6 +129,11 @@ class LlcApp < Sinatra::Base
   not_found do
     @page_title = "404 — Endpoint Not Found | Nenashev Technologies LLC"
     erb :"errors/not_found"
+  end
+
+  if app_file == $0
+    Database.migrate!
+    run!
   end
 
   private
