@@ -553,19 +553,6 @@ a {
   }
 }
 
-/* Brand avatar size guard */
-img[src*="brand-avatar.png"] {
-  max-width: 128px;
-  max-height: 128px;
-  object-fit: cover;
-}
-
-.brand-avatar {
-  width: 38px !important;
-  height: 38px !important;
-  border-radius: 8px;
-}
-
 /* OG Share Card block directly beneath FindWay hero banner */
 .findway-og-strip {
   padding: 28px 0 12px;
