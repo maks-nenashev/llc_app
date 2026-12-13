@@ -3,29 +3,95 @@
   <div class="hero-grid-overlay"></div>
   <div class="container hero-content">
     <div class="hero-kicker">02 / MULTI-LANGUAGE NLP &amp; DATA SENTINEL</div>
-    <h1 class="hero-title">Calibrated Multi-Model Moderation &amp; Deterministic Policy Control</h1>
+    <h1 class="hero-title">Policy-Driven 22-Engine Moderation &amp; Deterministic Risk Control</h1>
     <p class="hero-lead">
-      Multi-language NLP ensemble architecture engineered to filter fraud, spam, and policy violations across European and CIS languages with minimal false positives.
+      Decoupled moderation architecture separating 22 specialized ML signal engines (FastAPI inference pool) from a deterministic policy and routing layer calibrated to minimize false positives.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="grid-2">
+    <div class="section-header">
+      <span class="section-tag">// ARCHITECTURE &amp; POLICY AUTHORITY</span>
+      <h2 class="section-title">Signals vs. Deterministic Policy Enforcement</h2>
+      <p class="section-desc">
+        Models emit continuous scores s_i(x) in [0, 1] and health telemetry; final decisions are governed by frozen per-engine thresholds tau_i and domain/language gates g_i(x).
+      </p>
+    </div>
+
+    <div class="grid-3">
       <div class="card">
         <div>
-          <div class="card-code">ENSEMBLE TOPOLOGY</div>
-          <h3>Regional Language Routing</h3>
-          <p>Specialized transformer pipelines calibrated independently across Western European, Central &amp; Eastern European, Baltic, and CIS linguistic groups.</p>
+          <div class="card-code">22-ENGINE POOL</div>
+          <h3>Regional Families &amp; Sub-Engines</h3>
+          <p>
+            Dedicated trafficking detector (v1) plus 7 regional families (v3..v9): base lexical/semantic (.0), char/slang/transliteration (.1), and contextual (.2) engines.
+          </p>
+          <div class="tech-pills">
+            <span class="pill">v1 High-Risk</span>
+            <span class="pill">v3..v9 Base (.0)</span>
+            <span class="pill">Char/Slang (.1)</span>
+            <span class="pill">Contextual (.2)</span>
+          </div>
         </div>
       </div>
+
       <div class="card">
         <div>
-          <div class="card-code">DATA SENTINEL</div>
-          <h3>Explainable Risk Governance</h3>
-          <p>Every automated decision records model confidence vectors, quantile thresholds, and rule triggers for full auditability and rapid threshold recalibration.</p>
+          <div class="card-code">POLICY &amp; CALIBRATION</div>
+          <h3>False-Positive First Governance</h3>
+          <p>
+            Thresholds calibrated via 5-fold OOF with floor max(0.50, Q_0.98(s_i | y=0)) on 18,137 deduplicated records (3,629 hold-out). Unrouted v1 broadcast inflates FPR to 0.6536 vs 0.0560 routed.
+          </p>
+          <div class="tech-pills">
+            <span class="pill">OOF Q98 / 0.50 Floor</span>
+            <span class="pill">Routing Gates g_i(x)</span>
+            <span class="pill">Holm-McNemar Tested</span>
+          </div>
         </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-code">RUNTIME &amp; RESILIENCE</div>
+          <h3>Queue Limits &amp; Graceful Bypass</h3>
+          <p>
+            Queueing dominates P99 tail latency above concurrency C=50 (85.1% mean queue share at C=70); batch B=4 reaches 92.9% of peak RPS. Bypassing all 14 sub-engines retains 81.9% hold-out recall.
+          </p>
+          <div class="tech-pills">
+            <span class="pill">FastAPI / ASGI</span>
+            <span class="pill">Batch B&le;4 Sweet Spot</span>
+            <span class="pill">81.9% Recall on 14-Skip</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">// REGIONAL CLUSTERS &amp; EMPIRICAL FINDINGS</span>
+      <h2 class="section-title">Cluster Coverage &amp; Specialization Behavior</h2>
+      <p class="section-desc">
+        Specialization is gated per cluster: high-volume WEST (v3.1) and CEE (v4.1) gain recall while lowering FPR, whereas low-resource clusters require strict gating.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="principle-box">
+        <h4>High-Volume &amp; Core Clusters (v3..v6)</h4>
+        <p>
+          Western European (v3/v3.1/v3.2, N=8,692), CEE (v4/v4.1/v4.2, N=7,390), Baltic (v5..v5.2, N=930), and CIS (v6..v6.2, N=623). Paired tests confirm significant gains in WEST and CEE under char/slang specialization.
+        </p>
+      </div>
+      <div class="principle-box">
+        <h4>Low-Resource &amp; Specialist Routing (v1, v7..v9)</h4>
+        <p>
+          Nordic (v7..v7.2), Balkan (v8..v8.2), and Caucasus (v9..v9.2) at N=160 each, plus trafficking engine v1 (N=22). Strict domain routing prevents cross-cluster false-positive escalation and review overload.
+        </p>
       </div>
     </div>
   </div>
