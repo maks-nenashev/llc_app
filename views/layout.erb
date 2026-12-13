@@ -6,7 +6,7 @@
   <title><%= @page_title || "Nenashev Technologies LLC" %></title>
   <meta name="description" content="<%= @page_description || "Advanced AI, Multi-Modal Computer Vision & Biometric Infrastructure." %>">
   <link rel="canonical" href="<%= canonical_url %>">
-  <link rel="icon" type="image/svg+xml" href="<%= asset_path('img/favicon.svg') %>">
+  <link rel="icon" type="image/png" href="<%= asset_path('img/brand-avatar.png') %>">
   <meta property="og:type" content="website">
   <meta property="og:title" content="<%= @page_title %>">
   <meta property="og:description" content="<%= @page_description %>">
@@ -18,7 +18,12 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a href="/" class="brand-lockup" aria-label="Nenashev Technologies LLC Home">
-        <img src="<%= asset_path('img/favicon.svg') %>" alt="NT Phoenix Emblem" class="brand-emblem">
+        <img
+          src="<%= asset_path('img/brand-avatar.png') %>"
+          alt="Nenashev Technologies LLC Avatar"
+          class="brand-avatar"
+          onerror="this.onerror=null;this.src='<%= asset_path('img/favicon.svg') %>';"
+        >
         <span class="brand-monogram">NT</span>
         <span class="brand-divider"></span>
         <span class="brand-name-stack">
@@ -48,32 +53,38 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand-lockup" style="margin-bottom: 14px;">
-            <img src="<%= asset_path('img/favicon.svg') %>" alt="NT Emblem" class="brand-emblem" style="width:32px;height:32px;">
-            <span class="brand-monogram" style="font-size:1.2rem;">NT</span>
+          <div class="brand-lockup" style="margin-bottom: 12px;">
+            <img
+              src="<%= asset_path('img/brand-avatar.png') %>"
+              alt="Nenashev Technologies LLC Avatar"
+              class="brand-avatar"
+              style="width:32px;height:32px;"
+              onerror="this.onerror=null;this.src='<%= asset_path('img/favicon.svg') %>';"
+            >
+            <span class="brand-monogram" style="font-size:1.15rem;">NT</span>
             <span class="brand-divider" style="height:22px;"></span>
             <span class="brand-name-stack">
-              <span class="brand-title" style="font-size:0.78rem;">NENASHEV TECHNOLOGIES</span>
-              <span class="brand-subtitle" style="font-size:0.62rem;">LLC</span>
+              <span class="brand-title" style="font-size:0.75rem;">NENASHEV TECHNOLOGIES</span>
+              <span class="brand-subtitle" style="font-size:0.6rem;">LLC</span>
             </span>
           </div>
-          <p style="color: var(--text-secondary); font-size: 0.88rem; max-width: 420px; margin: 0;">
+          <p style="color: var(--text-secondary); font-size: 0.86rem; max-width: 420px; margin: 0;">
             Production-first AI engineering: multi-modal computer vision, policy-governed NLP moderation, and asynchronous global search infrastructure.
           </p>
         </div>
 
-        <div style="display: flex; gap: 44px; flex-wrap: wrap;">
+        <div style="display: flex; gap: 40px; flex-wrap: wrap;">
           <div>
-            <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-sky); margin-bottom: 10px;">CAPABILITIES</div>
-            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--text-secondary);">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-sky); margin-bottom: 10px;">CAPABILITIES</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: var(--text-secondary);">
               <a href="/capabilities/computer-vision">Computer Vision &amp; Biometrics</a>
               <a href="/capabilities/nlp-sentinel">Multi-Language NLP &amp; Sentinel</a>
               <a href="/capabilities/async-databases">Asynchronous Global Databases</a>
             </div>
           </div>
           <div>
-            <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-sky); margin-bottom: 10px;">ECOSYSTEM</div>
-            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--text-secondary);">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-sky); margin-bottom: 10px;">ECOSYSTEM</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: var(--text-secondary);">
               <a href="/products/findway">FindWay Platform</a>
               <a href="/contact">Technical Consultation</a>
               <a href="/sitemap.xml">Sitemap</a>

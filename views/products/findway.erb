@@ -1,4 +1,5 @@
-<section class="hero-banner" style="padding: 64px 0;">
+<section class="hero-banner hero-banner--compact">
+  <div class="hero-corridor-bg" style="background-image: url('<%= asset_path('img/hero-main-bg.webp') %>');"></div>
   <div class="hero-grid-overlay"></div>
   <div class="container hero-content">
     <div class="hero-kicker">FLAGSHIP PRODUCTION SYSTEM</div>
@@ -14,9 +15,10 @@
 
 <section class="section">
   <div class="container">
-    <div class="scene-frame">
-      <img src="<%= asset_path('img/product-findway-showcase.webp') %>" alt="FindWay Mobile and Web Asynchronous Search Interface" onerror="this.style.display='none'">
+    <div class="visual-showcase">
+      <img src="<%= asset_path('img/product-findway-showcase.webp') %>" alt="FindWay Mobile and Web Asynchronous Search Interface" onerror="this.closest('.visual-showcase').style.display='none'">
     </div>
+
     <div class="grid-3">
       <div class="card">
         <div>
